@@ -69,35 +69,35 @@ def predict():
         data = request.get_json()
         
         # Extract features from request
-        mean_r = float(data.get('radius_mean'))
-        mean_t = float(data.get('texture_mean'))
-        mean_a = float(data.get('area_mean'))
-        mean_s = float(data.get('smoothness_mean'))
-        mean_c = float(data.get('compactness_mean'))
+        mean_radius = float(data.get('radius_mean'))
+        mean_texture = float(data.get('texture_mean'))
+        mean_area = float(data.get('area_mean'))
+        mean_smoothness = float(data.get('smoothness_mean'))
+        mean_compactness = float(data.get('compactness_mean'))
         
         # Validate inputs
-        if not all([mean_r, mean_t, mean_a, mean_s, mean_c]):
+        if not all([mean_radius, mean_texture, mean_area, mean_smoothness, mean_compactness]):
             return jsonify({'error': 'All fields are required'}), 400
         
         # Validate ranges (these are approximate ranges based on dataset)
-        if mean_r < 0 or mean_r > 50:
+        if mean_radius < 0 or mean_radius > 50:
             return jsonify({'error': 'Radius Mean must be between 0 and 50'}), 400
-        if mean_t < 0 or mean_t > 50:
+        if mean_texture < 0 or mean_texture > 50:
             return jsonify({'error': 'Texture Mean must be between 0 and 50'}), 400
-        if mean_a < 0 or mean_a > 3000:
+        if mean_area < 0 or mean_area > 3000:
             return jsonify({'error': 'Area Mean must be between 0 and 3000'}), 400
-        if mean_s < 0 or mean_s > 1:
+        if mean_smoothness < 0 or mean_smoothness > 1:
             return jsonify({'error': 'Smoothness Mean must be between 0 and 1'}), 400
-        if mean_c < 0 or mean_c > 1:
+        if mean_compactness < 0 or mean_compactness > 1:
             return jsonify({'error': 'Compactness Mean must be between 0 and 1'}), 400
         
         # Prepare features for prediction (in the correct order)
         features = np.array([[
-            mean_r,
-            mean_t,
-            mean_a,
-            mean_s,
-            mean_c
+            mean_radius,
+            mean_texture,
+            mean_area,
+            mean_smoothness,
+            mean_compactness
         ]])
         
         # Scale the features
@@ -141,10 +141,17 @@ def get_metrics():
         return jsonify({'error': str(e)}), 500
 
 if __name__ == '__main__':
-
+    print("\n" + "="*60)
+    print("BREAST CANCER PREDICTION WEB APPLICATION")
+    print("="*60)
+    print("\nDISCLAIMER: This system is strictly for educational purposes")
+    print("and must not be presented as a medical diagnostic tool.\n")
     
     # Load model artifacts
     if load_model_artifacts():
+        print("\nStarting Flask server...")
+        print("Open your browser and go to: http://localhost:5000")
+        print("\nPress Ctrl+C to stop the server")
         app.run(debug=True, host='127.0.0.1', port=5000)
     else:
         print("\n✗ Failed to load model. Please ensure model_development.py has been run.")

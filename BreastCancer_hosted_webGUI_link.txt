@@ -1,6 +1,6 @@
-Name: Ajadi Ayooluwa
-Matric Number: 22CG031817
+Name: Onuorah Ebubechukwu
+Matric Number: 22CG031938
 Machine Learning Algorithm Used: Random Forest Classifier
 Model persistence method used: Joblib
-Live URL of the hosted application: 
-GitHub repository link: 
+Live URL of the hosted application: https://breastcancerproject-5sxc4cq2wt64ujuqqyyoka.streamlit.app/
+GitHub repository link: https://github.com/ebubeon2022/BreastCancer_Project.git
